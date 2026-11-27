@@ -2,8 +2,8 @@ import fork
 
 while True:
     text = input('FORK >> ')
-    tokens, erro = fork.executar("arquivo.frk", text)
+    tokens, erro = fork.executar("<stdin>", text)
     if erro is not None:
-        print(erro.to_string())
+        print(erro.detalhes)
     else:
         print(tokens)
