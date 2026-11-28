@@ -18,10 +18,8 @@ class Erro:
 
     def __repr__(self):
         resultado = ''
-        resultado += f'Erro no arquivo: {self.fn}'
+        resultado += f'Erro no arquivo: {self.fn}; Linha: {self.pos_inicio.linha}; Coluna: {self.pos_inicio.coluna}\n'
         resultado += f'{self.nome}: {self.detalhes}\n'
-        resultado += f'Linha: {self.pos_inicio.linha}\n'
-        resultado += f'Coluna: {self.pos_inicio.coluna}\n'
         resultado += string_com_marcacao(self.pos_inicio.texto, self.pos_inicio, self.pos_fim)
 
         return resultado
@@ -84,7 +82,7 @@ class Lexer:
     def __init__(self, fn, texto):
         self.fn = fn
         self.texto = texto
-        self.pos = Posicao(-1,fn,0,-1,None)
+        self.pos = Posicao(-1,fn,0,-1,texto)
         self.caractere_atual = None
         self.avancar()
         
@@ -128,7 +126,7 @@ class Lexer:
                 char_erro = self.caractere_atual
                 nome_arquivo = self.fn
                 self.avancar()
-                return [], ErroCaractereInvalido(pos_erro, pos_erro, char_erro, nome_arquivo, 'CARACTERE INVÁLIDO')
+                return [], ErroCaractereInvalido(pos_erro, pos_erro, nome_arquivo, f"CARACTERE '{char_erro}' INVÁLIDO")
             
         tokens.append(Token(TT_EOF, pos_inicio = self.pos.copia()))
         return tokens, None
@@ -187,7 +185,7 @@ class NoOperadorUnario:
         self.pos_fim = token.pos_fim
 
     def __repr__(self):
-        return f'( {self.token}, {self.filho})'
+        return f'({self.token}, {self.filho})'
 
 
 class ResultadoParse:
@@ -251,7 +249,7 @@ class Parser:
 
         elif token.tipo == TT_APAREN:
             self.avancar()
-            expr = resultado.register(self.expr)
+            expr = resultado.registrar(self.expr())
             if resultado.erro:
                 return resultado
             if self.token_atual.tipo == TT_FPAREN:

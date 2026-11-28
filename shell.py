@@ -1,9 +1,10 @@
 import fork 
 
 while True:
-    text = input('FORK >> ')
-    tokens, erro = fork.executar("<stdin>", text)
-    if erro is not None:
-        print(erro.detalhes)
-    else:
-        print(tokens)
+    texto = input('FORK >> ')
+    if texto != '':
+        tokens, erro = fork.executar("<stdin>", texto)
+        if erro is not None:
+            print(erro)
+        else:
+            print(tokens)
