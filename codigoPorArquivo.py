@@ -7,4 +7,4 @@ tokens, erro = fork.executar("arquivo.frk", text)
 if erro is not None:
     print(erro)
 else:
-    print(tokens)
+    print(tokens) 

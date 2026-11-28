@@ -290,8 +290,6 @@ def executar(fn, texto):
     arvore_sintatica = parser.parse()
     return arvore_sintatica.no, arvore_sintatica.erro
 
-        
-
 def string_com_marcacao(texto, pos_inicio, pos_fim):
     linha = texto.split('\n')[pos_inicio.linha]
     coluna_inicio = pos_inicio.coluna
